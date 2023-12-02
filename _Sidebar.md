@@ -1,7 +1,0 @@
-GPU
-
-# Amd
-
-# Intel
-
-# Nvidia
