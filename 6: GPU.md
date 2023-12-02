@@ -1,0 +1,115 @@
+
+# GPU install and configuration
+
+## AMD
+
+Install amd opensource drivers : 
+```sh
+pacman -S mesa lib32-mesa
+vulkan-radeon
+lib32-vulkan-radeon
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+vulkan-mesa-layers
+lib32-vulkan-mesa-layers
+libva-mesa-driver
+lib32-libva-mesa-driver
+```
+
+Codecs :
+```sh
+pacman -S mesa-vdpau
+lib32-mesa-vdpau
+rocm-opencl-runtime
+rocm-hip-runtime
+```
+
+## Intel
+
+Install intel opensource drivers : 
+```sh
+mesa
+lib32-mesa
+vulkan-intel
+lib32-vulkan-intel
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+intel-media-driver
+intel-gmmlib
+intel-media-driver
+onevpl-intel-gpu
+```
+
+```
+mesa-vdpau
+lib32-mesa-vdpau
+gstreamer-vaapi
+libva-mesa-driver
+lib32-libva-mesa-driver
+```
+
+## NVIDIA
+
+Uninstall nvidia drivers :
+```sh
+nvidia
+nvidia-lts
+nvidia-dkms
+nvidia-settings
+nvidia-utils
+opencl-nvidia
+libvdpau
+lib32-libvdpau
+lib32-libvdpau
+lib32-nvidia-utils
+egl-wayland
+dxvk-nvapi-mingw
+libxnvctrl
+lib32-libxnvctrl
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+lib32-opencl-nvidia
+opencl-headers
+lib32-nvidia-dev-utils-tkg
+lib32-opencl-nvidia-dev-tkg
+nvidia-dev-dkms-tkg
+nvidia-dev-egl-wayland-tkg
+nvidia-dev-settings-tkg
+nvidia-dev-utils-tkg
+opencl-nvidia-dev-tkg
+```
+
+Install nvidia drivers : 
+```sh
+nvidia-dkms
+nvidia-utils
+lib32-nvidia-utils
+nvidia-settings
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+egl-wayland
+opencl-nvidia
+lib32-opencl-nvidia
+libvdpau-va-gl
+libvdpau
+```
+
+### laptop
+
+Install nvidia drivers : 
+```sh
+intel-media-driver
+intel-gmmlib
+onevpl-intel-gpu
+nvidia-prime
+```
+
+### NVIDIA-ALL /!\ Advanced users only /!\
+
+Ask if you want to install [`nvidia-all`](https://github.com/Frogging-Family/nvidia-all) :
+
+```sh
+git clone https://github.com/Frogging-Family/nvidia-all.git
+cd nvidia-all
+makepkg -si
+```
