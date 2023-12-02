@@ -22,7 +22,4 @@ Update the system with the new mirrorlist.
 ```sh
 sudo reflector --verbose --score 100 --latest 20 --fastest 5 --sort rate --save /etc/pacman.d/mirrorlist
 sudo pacman -Syyu
-``
-
-
-
+```
