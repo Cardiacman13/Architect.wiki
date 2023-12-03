@@ -23,7 +23,7 @@ alias update-mirrors='sudo reflector --verbose --score 100 --latest 20 --fastest
 
 The second command below asks systemd to immediately start the bluetooth service, and also to activate it on every boot.
 
-```
+```sh
 sudo pacman -S --needed bluez bluez-utils bluez-plugins
 sudo systemctl enable --now  bluetooth.service
 ```
