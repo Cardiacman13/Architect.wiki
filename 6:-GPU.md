@@ -94,9 +94,9 @@ libvdpau-va-gl
 libvdpau
 ```
 
-### laptop
+### laptop Intel/Nvidia
 
-Install nvidia drivers : 
+Install : 
 ```sh
 intel-media-driver
 intel-gmmlib
