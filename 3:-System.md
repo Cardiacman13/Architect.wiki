@@ -18,3 +18,12 @@ alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg
 alias update-arch='${AUR} -Syu && flatpak update'
 alias update-mirrors='sudo reflector --verbose --score 100 --latest 20 --fastest 5 --sort rate --save /etc/pacman.d/mirrorlist'
 ```
+
+## Bluetooth
+
+The second command below asks systemd to immediately start the bluetooth service, and also to activate it on every boot.
+
+```
+sudo pacman -S --needed bluez bluez-utils bluez-plugins
+sudo systemctl enable --now  bluetooth.service
+```
