@@ -1,5 +1,6 @@
-## In this video A1RM4X will show you how to install Arch Linux easily : [Install Arch like a boss: Archinstall script](https://www.youtube.com/watch?v=56u5tddLxCI)
+## Before the script, here's a video from A1RM4X to assist you with archinstall <a name="archinstall"/>
 
+<img src="https://github.com/Cardiacman13/tuto-archlinux-fr/blob/main/assets/images/LOGO-A1RM4X-2K.png" width="30" height="30"> [ Install Arch like a boss: Archinstall script ](https://youtu.be/56u5tddLxCI?si=0DKyfDp7hQGTfLny)
 
 #### 1. Set up your Wi-Fi if you need it.
 
