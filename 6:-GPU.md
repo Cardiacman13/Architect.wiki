@@ -106,6 +106,8 @@ nvidia-prime
 
 ### NVIDIA-ALL /!\ Advanced users only /!\
 
+<img src="https://github.com/Cardiacman13/tuto-archlinux-fr/blob/main/assets/images/LOGO-A1RM4X-2K.png" width="30" height="30"> [ Never struggle again with Nvidia drivers on Linux! NVIDIA ALL by TkG on Arch / Arch based distros ](https://www.youtube.com/watch?v=QW2XGMAu6VE)
+
 Ask if you want to install [`nvidia-all`](https://github.com/Frogging-Family/nvidia-all) :
 
 ```sh
