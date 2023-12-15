@@ -15,7 +15,7 @@ Add aliases to `~/.bashrc` or `~/.config/fish/config.fish` :
 
 ```sh
 alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg/* && sudo pacman-key --init && sudo pacman-key --populate && sudo pacman -Sy --noconfirm archlinux-keyring && sudo pacman --noconfirm -Su'
-alias update-arch='yay -Syu && flatpak update'
+alias update-arch='yay && flatpak update'
 alias update-mirrors='sudo reflector --verbose --score 100 --latest 20 --fastest 5 --sort rate --save /etc/pacman.d/mirrorlist'
 ```
 
