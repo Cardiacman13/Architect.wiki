@@ -14,6 +14,7 @@ Tuto Fr ici : [tuto-archlinux-fr](https://github.com/Gaming-Linux-FR/tuto-archli
 &ensp;[<kbd> <br> GPU tout-en-un <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/6:-GPU)&ensp;
 &ensp;[<kbd> <br> Sound <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/7:-Sound)&ensp;
 &ensp;[<kbd> <br> DE <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/8:-DE)&ensp;
+
 &ensp;[<kbd> <br> Firewall <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/9:-Firewall)&ensp;
 &ensp;[<kbd> <br> Grub BTRFS <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/Grub-BTRFS)&ensp;
 <br><br><br><br></div>
