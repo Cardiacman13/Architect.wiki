@@ -97,7 +97,7 @@ Enable services:
 ```sh
 sudo systemctl enable nvidia-suspend.service nvidia-hibernate.service nvidia-resume.service nvidia-powerd.service
 ```
-Enable boot options
+Enable boot options:
 
 ```sh
 echo -e 'options nvidia NVreg_UsePageAttributeTable=1 NVreg_InitializeSystemMemoryAllocations=0 NVreg_DynamicPowerManagement=0x02 fbdev=1' | sudo tee -a /etc/modprobe.d/nvidia.conf
