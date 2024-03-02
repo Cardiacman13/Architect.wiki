@@ -9,9 +9,9 @@ Install the kernel headers dynamically
 
 ## Shell
 
-Chose a shell to use in the terminal, for example `fish` or `bash`.
+Chose a shell to use in the terminal, for example `zsh`, `fish` or `bash`.
 
-Add aliases to `~/.bashrc` or `~/.config/fish/config.fish` :
+Add aliases to `~/.bashrc`, `~/.zshrc` or `~/.config/fish/config.fish` :
 
 ```sh
 alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg/* && sudo pacman-key --init && sudo pacman-key --populate && sudo pacman -Sy --noconfirm archlinux-keyring && sudo pacman --noconfirm -Su'
