@@ -2,6 +2,7 @@ Enabling Zram :
 
 ```sh
 sudo pacman -S zram-generator
+```
 
 ```sh
 sudo pacman -S zram-generator
