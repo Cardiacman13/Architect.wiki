@@ -2,6 +2,13 @@ Enabling Zram :
 
 ```sh
 sudo pacman -S zram-generator
-echo -e '[zram0]\nzram-size=ram\ncompression-algorithm=zstd' | sudo tee /etc/systemd/zram-generator.conf
+exec_log "echo -e '[zram0]\nzram-size = ram / 4\ncompression-algorithm = zstd\nswap-priority = 10\nfs-type = swap' | sudo tee -a /etc/systemd/zram-generator.conf" "$(eval_gettext "Enabling Zram")"
 ```
-    
+
+```
+[zram0]
+zram-size = ram / 4
+compression-algorithm = zstd
+swap-priority = 10
+fs-type = swap
+```
