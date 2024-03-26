@@ -6,7 +6,7 @@ sudo pacman -S zram-generator
 
 ```sh
 sudo pacman -S zram-generator
-echo -e '[zram0]\nzram-size = ram / 4\ncompression-algorithm = zstd\nswap-priority = 10\nfs-type = swap' | sudo tee -a /etc/systemd/zram-generator.conf
+echo -e '[zram0]\nzram-size = ram / 4\ncompression-algorithm = zstd\nswap-priority = 100\nfs-type = swap' | sudo tee -a /etc/systemd/zram-generator.conf
 ```
 
 In the given script, `zram-generator` is being installed and configured for a system that prioritizes gaming. The configuration in `/etc/systemd/zram-generator.conf` is tailored to optimize performance for gaming applications. Here's a breakdown of the configuration:
@@ -15,7 +15,7 @@ In the given script, `zram-generator` is being installed and configured for a sy
 [zram0]
 zram-size = ram / 4
 compression-algorithm = zstd
-swap-priority = 10
+swap-priority = 100
 fs-type = swap
 ```
 
