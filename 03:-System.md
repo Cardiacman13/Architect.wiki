@@ -17,7 +17,7 @@ sudo pacman -S --needed "${kernel_headers[@]}"
 ---
 
 ### ⚙️ Apply Sysctl Performance Tweaks
-Architect applies a range of kernel tweaks to improve system responsiveness and memory management for desktop usage.
+Architect applies a range of kernel tweaks to improve system responsiveness and memory management for desktop usage. From [cachyos-settings](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/lib/sysctl.d/99-cachyos-settings.conf)
 
 ```bash
 sudo tee /etc/sysctl.d/99-architect-kernel.conf > /dev/null << 'EOF'
