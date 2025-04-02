@@ -91,9 +91,6 @@ sudo pacman -S rate-mirrors --noconfirm
 
 # Use the update-mirrors script
 update-mirrors
-
-# Update pacman database
-sudo pacman -Syy
 ```
 
 - **Rate-Mirrors**: Ranks Pacman mirrors by speed to optimize download performance.
