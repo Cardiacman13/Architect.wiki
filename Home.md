@@ -1,8 +1,10 @@
 # Welcome to the Architect Wiki!
 
-This wiki provides detailed explanations of the scripts and configurations used in the Architect project. Each section covers a specific aspect of system setup and management, guiding you through the process step-by-step.
+This wiki provides detailed explanations of the scripts and configurations used in the **Architect** project. Each section covers a specific aspect of system setup and management, guiding you through the process step-by-step.
 
-## Table of Contents
+---
+
+## 📚 Table of Contents
 
 <div align="center">
 
@@ -18,19 +20,36 @@ This wiki provides detailed explanations of the scripts and configurations used 
 &ensp;[<kbd> <br> Firewall <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/10:-Firewall)&ensp;
 &ensp;[<kbd> <br> GRUB & Btrfs <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/11:-Grub-BTRFS)&ensp;
 &ensp;[<kbd> <br> Software <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/12:-Softwares)&ensp;
-<br><br><br><br></div>
+&ensp;[<kbd> <br> Kernel & Sysctl <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/13:-Kernel)&ensp;
+&ensp;[<kbd> <br> Shell Configuration <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/14:-Shell)&ensp;
+&ensp;[<kbd> <br> Bluetooth <br> </kbd>](https://github.com/Gaming-Linux-FR/Architect/wiki/15:-Bluetooth)&ensp;
 
-### Overview
+</div>
 
-- **Archinstall**: Guides you through the initial setup and installation of Arch Linux before using the Architect script.
-- **Pacman**: Details the configuration and optimization of the Pacman package manager.
-- **System**: Covers essential system configurations and tweaks for performance and usability.
-- **AUR**: Explains how to set up and use an AUR helper (Yay or Paru) for managing Arch User Repository packages.
-- **Useful Packages**: Lists and describes a collection of useful packages that enhance system functionality.
-- **Printers**: Provides instructions for setting up and configuring printers on your system.
-- **GPU**: Offers guidance on configuring GPU drivers and settings for optimal performance.
-- **Sound**: Covers the setup of the sound system using PipeWire and ALSA.
-- **Desktop Environments**: Helps you install and configure various desktop environments.
-- **Firewall**: Guides you through setting up and configuring Firewalld for network security.
-- **GRUB & Btrfs**: Explains how to configure the GRUB bootloader with Btrfs support and Timeshift for snapshots.
-- **Software**: Details the process of selecting and installing additional software packages.
+---
+
+### 📖 Overview
+
+Each section of this wiki has been designed to be as clear and actionable as possible, especially for those new to Arch-based systems:
+
+- **Archinstall**: Guide to installing a base Arch Linux system using the official installer.
+- **Pacman**: Tips to optimize and configure your package manager.
+- **System**: Core system configuration for better stability and usability.
+- **AUR**: Choose and install an AUR helper (Yay or Paru) and learn how to use it efficiently.
+- **Useful Packages**: Enhance your setup with a curated list of practical tools.
+- **Printers**: Step-by-step instructions to configure printing support (CUPS).
+- **GPU**: Configure AMD, Intel, or NVIDIA drivers for gaming and performance.
+- **Sound**: Setup audio using modern PipeWire infrastructure with fallback to ALSA.
+- **Desktop Environments**: Auto-detection or manual setup of your graphical environment.
+- **Firewall**: Secure your system with Firewalld and auto open rules for common apps.
+- **GRUB & Btrfs**: Enable snapshot integration with GRUB for rollback and safety.
+- **Software**: Interactive software installer covering browsers, games, office tools, and more.
+- **Kernel & Sysctl**: Advanced performance tweaks and sysctl system tuning.
+- **Shell Configuration**: Setup useful aliases and define your preferred shell (Bash, Zsh, Fish).
+- **Bluetooth**: Optional configuration and enablement of Bluetooth stack.
+
+> 💡 Tip: You can follow the wiki page-by-page to customize every component of your system with confidence and efficiency.
+
+---
+
+_Architect is a community-driven project aiming to automate the post-installation process of Arch Linux with flexibility and simplicity._
