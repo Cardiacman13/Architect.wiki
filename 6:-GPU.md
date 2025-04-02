@@ -103,30 +103,6 @@ ACTION=="remove|unbind", SUBSYSTEM=="pci", DRIVERS=="nvidia", \
     TEST=="power/control", ATTR{power/control}="on"
 ```
 
-### Tune system performance (sysctl)
-Create `/etc/sysctl.d/99-architect-kernel.conf`:
-```conf
-vm.swappiness = 100
-vm.vfs_cache_pressure = 50
-vm.dirty_bytes = 268435456
-vm.dirty_background_bytes = 67108864
-vm.dirty_writeback_centisecs = 1500
-vm.page-cluster = 0
-kernel.nmi_watchdog = 0
-kernel.unprivileged_userns_clone = 1
-kernel.printk = 3 3 3 3
-kernel.kptr_restrict = 2
-kernel.kexec_load_disabled = 1
-net.core.netdev_max_backlog = 4096
-fs.file-max = 2097152
-fs.xfs.xfssyncd_centisecs = 10000
-```
-
-Apply:
-```sh
-sudo sysctl --system
-```
-
 ---
 
 ### Laptop (Intel + NVIDIA Hybrid)
