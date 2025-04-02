@@ -175,27 +175,97 @@ The second command below asks systemd to immediately start the bluetooth service
 sudo pacman -S --needed bluez bluez-utils bluez-plugins
 sudo systemctl enable --now  bluetooth.service
 ```
-## os-prober
 
-Setup os-prober if you use Grub :
+## Bootloader Configuration Guide
 
-Installing packages : 
-`update-grub` `os-prober`
+### Check for GRUB Installation
 
-Enabling GRUB_DISABLE_OS_PROBER=false in /etc/default/grub
+1. **Verify GRUB Installation**:
+   - Ensure that GRUB is installed and being used as the bootloader.
 
-```sh
-sudo sed -i 's/#\s*GRUB_DISABLE_OS_PROBER=false/GRUB_DISABLE_OS_PROBER=false/' '/etc/default/grub'
-```
+   ```sh
+   # Check if GRUB is installed
+   if command -v grub-mkconfig >/dev/null 2>&1; then
+       echo "GRUB is installed."
+   else
+       echo "GRUB is not installed. Please install GRUB first."
+   fi
+   ```
 
-Running os-prober :
+### Create Pacman Hook for GRUB
 
-```sh
-sudo os-prober
-```
+1. **Ensure Pacman Hook Directory Exists**:
+   - Create the directory for Pacman hooks if it doesn't already exist.
 
-Updating Grub :
+   ```sh
+   sudo mkdir -p /etc/pacman.d/hooks
+   ```
 
-```sh
-sudo update-grub
-```
+2. **Create GRUB Regeneration Hook**:
+   - Set up a Pacman hook to regenerate the GRUB configuration after kernel updates or removals.
+
+   ```sh
+   sudo tee /etc/pacman.d/hooks/grub.hook > /dev/null << 'EOF'
+[Trigger]
+Type = File
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = usr/lib/modules/*/vmlinuz
+
+[Action]
+Description = Updating GRUB configuration ...
+When = PostTransaction
+Exec = /usr/bin/grub-mkconfig -o /boot/grub/grub.cfg
+EOF
+   ```
+
+   - This hook triggers the regeneration of the GRUB configuration file whenever a kernel is installed, upgraded, or removed.
+
+### Enable OS Prober for Dual-Boot Detection
+
+1. **Install OS Prober**:
+   - Install the `os-prober` package to detect other operating systems for dual-boot setups.
+
+   ```sh
+   sudo pacman -S os-prober
+   ```
+
+2. **Enable OS Prober in GRUB**:
+   - Enable OS prober in the GRUB configuration to automatically detect other operating systems.
+
+   ```sh
+   sudo sed -i 's/#\s*GRUB_DISABLE_OS_PROBER=false/GRUB_DISABLE_OS_PROBER=false/' /etc/default/grub
+   sudo os-prober
+   ```
+
+3. **Update GRUB Configuration**:
+   - Regenerate the GRUB configuration to apply the changes.
+
+   ```sh
+   sudo grub-mkconfig -o /boot/grub/grub.cfg
+   ```
+
+### Install GRUB-Btrfs with Timeshift
+
+1. **Install GRUB-Btrfs and Timeshift**:
+   - If you are using Btrfs, you can install `grub-btrfs` and `timeshift` for better snapshot management and boot options.
+
+   ```sh
+   sudo pacman -S timeshift grub-btrfs timeshift-autosnap
+   ```
+
+2. **Enable Necessary Services**:
+   - Enable the `cronie` service for scheduled tasks and `grub-btrfsd` for Btrfs support.
+
+   ```sh
+   sudo systemctl enable cronie.service
+   sudo systemctl enable grub-btrfsd
+   ```
+
+3. **Configure GRUB-Btrfs for Timeshift**:
+   - Modify the `grub-btrfsd` service to use Timeshift for automatic snapshots.
+
+   ```sh
+   sudo sed -i 's|ExecStart=/usr/bin/grub-btrfsd --syslog /.snapshots|ExecStart=/usr/bin/grub-btrfsd --syslog --timeshift-auto|' /etc/systemd/system/multi-user.target.wants/grub-btrfsd.service
+   ```
