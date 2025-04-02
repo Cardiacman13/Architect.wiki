@@ -80,11 +80,6 @@ sudo sysctl --system
 - **kernel.printk**: Reduces the verbosity of kernel messages.
 - **net.core.netdev_max_backlog**: Increases the maximum number of packets that can be queued on the input side.
 
-By following these steps, you can ensure that your system has the necessary kernel headers installed and is optimized for performance using sysctl tweaks.
-```
-
-This wiki page provides a clear guide for installing kernel headers and applying sysctl performance tweaks, explaining each step and command to ensure users understand the process.
-
 ## Shell
 
 Chose a shell to use in the terminal, for example `zsh`, `fish` or `bash`.
