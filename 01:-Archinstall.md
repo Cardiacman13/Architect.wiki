@@ -1,7 +1,3 @@
-Parfait, voici une version retravaillée de cette page dans le style propre, clair et structuré que tu veux pour le wiki Architect :
-
----
-
 ## 🧱 Archinstall Setup Guide <a name="archinstall"/>
 
 > ⚙️ *Before running the Architect script, you must first install your base Arch Linux system. This guide walks you through that using `archinstall`.*
