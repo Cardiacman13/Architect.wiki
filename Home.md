@@ -22,7 +22,7 @@ This wiki provides detailed explanations of the scripts and configurations used 
 
 ### Overview
 
-- **Archinstall**: Guides you through the initial setup and installation of Arch Linux using the Architect script.
+- **Archinstall**: Guides you through the initial setup and installation of Arch Linux before using the Architect script.
 - **Pacman**: Details the configuration and optimization of the Pacman package manager.
 - **System**: Covers essential system configurations and tweaks for performance and usability.
 - **AUR**: Explains how to set up and use an AUR helper (Yay or Paru) for managing Arch User Repository packages.
