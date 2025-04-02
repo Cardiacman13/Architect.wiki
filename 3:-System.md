@@ -82,14 +82,90 @@ sudo sysctl --system
 
 ## Shell
 
-Chose a shell to use in the terminal, for example `zsh`, `fish` or `bash`.
+### Define Useful Aliases
 
-Add aliases to `~/.bashrc`, `~/.zshrc` or `~/.config/fish/config.fish` :
+The following aliases are commonly useful for managing your system:
 
 ```sh
+# Define commonly useful aliases
 alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg/* && sudo pacman-key --init && sudo pacman-key --populate && sudo pacman -Sy --noconfirm archlinux-keyring && sudo pacman --noconfirm -Su'
-alias update-arch='yay && flatpak update'
+alias update-arch='${AUR}'
+alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
+alias reinstall-all-pkg='sudo pacman -S  $(pacman -Qnq)'
 ```
+
+- **fix-key**: Resets Pacman keys and synchronizes the package database.
+- **update-arch**: Updates the system using the chosen AUR helper (Yay or Paru).
+- **update-grub**: Regenerates the GRUB configuration file.
+- **reinstall-all-pkg**: Reinstalls all explicitly installed packages.
+
+### Add Aliases to Shell Configuration Files
+
+1. **Add Aliases to `.bashrc`**:
+   - Ensure the aliases are available even if the default shell is not changed.
+
+   ```sh
+   for i in "${alias[@]}"; do
+       if ! grep -q "${i}" "${HOME}/.bashrc"; then
+           echo "${i}" >>"${HOME}/.bashrc"
+       fi
+   done
+   ```
+
+### Configure Default Shell
+
+1. **Determine Default Shell**:
+   - You will be prompted to choose your default shell from Bash, Zsh, or Fish.
+
+   ```sh
+   read -rp "What is your default shell? (bash/zsh/fish): " choice
+   choice="${choice,,}"
+   ```
+
+2. **Configure Bash**:
+   - If Bash is your default shell, no additional configuration is needed.
+
+   ```sh
+   touch "${HOME}/.bashrc"
+   ```
+
+3. **Configure Zsh**:
+   - Install Zsh and set it as the default shell.
+
+   ```sh
+   sudo pacman -S --needed zsh zsh-completions
+   chsh -s "/usr/bin/zsh"
+   ```
+
+   - Optionally, install Oh-My-Zsh for additional features:
+
+   ```sh
+   git clone https://github.com/ohmyzsh/ohmyzsh.git "${HOME}/.oh-my-zsh"
+   cp "${HOME}/.oh-my-zsh/templates/zshrc.zsh-template" "${HOME}/.zshrc"
+   ```
+
+4. **Configure Fish**:
+   - Install Fish and set it as the default shell.
+
+   ```sh
+   sudo pacman -S --needed fish
+   chsh -s "/usr/bin/fish"
+   ```
+
+   - Update Fish completions and set a greeting message:
+
+   ```sh
+   fish -c 'fish_update_completions'
+   fish -c 'set -U fish_greeting'
+   mkdir -p "${HOME}/.config/fish"
+   touch "${HOME}/.config/fish/config.fish"
+   ```
+
+### Add Aliases to Specific Shell Configuration Files
+
+- **Bash**: Aliases are added to `~/.bashrc`.
+- **Zsh**: Aliases are added to `~/.zshrc`.
+- **Fish**: Aliases are added to `~/.config/fish/config.fish`.
 
 ## Bluetooth
 
