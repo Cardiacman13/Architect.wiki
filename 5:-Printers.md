@@ -1,5 +1,3 @@
-## Printer
-
 ### Essentials
 
 ```sh
