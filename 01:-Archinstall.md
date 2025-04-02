@@ -2,7 +2,7 @@
 
 <img src="https://github.com/Cardiacman13/tuto-archlinux-fr/blob/main/assets/images/LOGO-A1RM4X-2K.png" width="30" height="30"> [ Install Arch like a boss: Archinstall script ](https://youtu.be/56u5tddLxCI?si=0DKyfDp7hQGTfLny)
 
-#### 1. Set up your Wi-Fi if you need it.
+### Set up your Wi-Fi if you need it.
 
 ```
 iwctl
@@ -16,7 +16,7 @@ station wlan0 connect YOUR-WIFI-NAME
 
 Enter your wifi password then `quit` to exit iwctl.
 
-#### 2. Archinstall
+### Archinstall
 
 ```
 archinstall                 # to launch the installation help script for arch linux
