@@ -1,6 +1,17 @@
 # 📚 Architect Wiki
 
-Welcome to the official wiki for the **Architect Script** – a modular and customizable post-installation script for Arch Linux. Each page of this documentation focuses on one step of the setup to help you configure your system easily and efficiently.
+Welcome to the official documentation for the **Architect Script** — a modular, customizable post-installation script designed to automate and standardize the configuration of an Arch Linux system after a fresh install using `archinstall`.
+
+This wiki does **not** aim to teach you how to manually perform each step, but rather to provide a clear and detailed explanation of what the script does in each stage: which packages it installs, what settings it applies, what services it enables, and why.
+
+Every section corresponds to a logical part of the script and helps you understand:
+
+- ✅ What the script installs or configures
+- 🧠 Why it’s included (context, performance, compatibility)
+- 🛠️ What it impacts in your system
+- 🔍 Where to find or customize it if needed
+
+The script is modular — you can choose what to activate during execution. This documentation is here to **help you understand what happens under the hood**, not to replace it with a manual process.
 
 ---
 
@@ -8,21 +19,22 @@ Welcome to the official wiki for the **Architect Script** – a modular and cust
 
 | Section | Description |
 |--------|-------------|
-| [🏠 Home](https://github.com/Gaming-Linux-FR/Architect/wiki) | Overview of the project, disclaimers, and how to get started. |
-| [🛠️ 01: Archinstall](https://github.com/Gaming-Linux-FR/Architect/wiki/01:-Archinstall) | How to install a clean Arch system using the official `archinstall` script. |
-| [📦 02: Pacman](https://github.com/Gaming-Linux-FR/Architect/wiki/02:-Pacman) | Configure `pacman.conf`, enable parallel downloads, colors, `ILoveCandy`, and mirrors. |
-| [⚙️ 03: System](https://github.com/Gaming-Linux-FR/Architect/wiki/03:-System) | System tweaks, kernel headers, sysctl optimizations, and essential services. |
-| [🚀 04: AUR](https://github.com/Gaming-Linux-FR/Architect/wiki/04:-AUR) | Choose and configure an AUR helper: Yay or Paru. |
-| [🧰 05: Useful Packages](https://github.com/Gaming-Linux-FR/Architect/wiki/05:-Useful-Packages) | Install multimedia, fonts, filesystems, system tools, and more. |
-| [🖨️ 06: Printers](https://github.com/Gaming-Linux-FR/Architect/wiki/06:-Printers) | Add printer support via CUPS, HPLIP, and drivers (Epson, etc.). |
-| [🎮 07: GPU](https://github.com/Gaming-Linux-FR/Architect/wiki/07:-GPU) | Setup and configure drivers for AMD, Intel, NVIDIA, and virtual machines. |
-| [🔊 08: Sound](https://github.com/Gaming-Linux-FR/Architect/wiki/08:-Sound) | Use PipeWire + WirePlumber, ALSA, firmware and JACK support. |
-| [🖥️ 09: DE](https://github.com/Gaming-Linux-FR/Architect/wiki/09:-DE) | Install and configure GNOME, KDE, XFCE or i3wm. |
-| [🛡️ 10: Firewall](https://github.com/Gaming-Linux-FR/Architect/wiki/10:-Firewall) | Enable Firewalld, configure rules for apps like Steam and VirtManager. |
-| [📦 11: Grub BTRFS](https://github.com/Gaming-Linux-FR/Architect/wiki/11:-Grub-BTRFS) | Configure GRUB to integrate with Timeshift snapshots and BTRFS. |
-| [🧱 12: Softwares](https://github.com/Gaming-Linux-FR/Architect/wiki/12:-Softwares) | Install additional apps: browsers, media, dev tools, games, etc. |
+| [🏠 Home](https://github.com/Gaming-Linux-FR/Architect/wiki) | Project overview, disclaimer, and script access. |
+| [🛠️ 01: Archinstall](https://github.com/Gaming-Linux-FR/Architect/wiki/01:-Archinstall) | Expected base install before running Architect. |
+| [📦 02: Pacman](https://github.com/Gaming-Linux-FR/Architect/wiki/02:-Pacman) | What pacman.conf is modified and why. |
+| [⚙️ 03: System](https://github.com/Gaming-Linux-FR/Architect/wiki/03:-System) | System tweaks (kernel headers, sysctl, etc.). |
+| [🚀 04: AUR](https://github.com/Gaming-Linux-FR/Architect/wiki/04:-AUR) | How the script handles yay/paru setup. |
+| [🧰 05: Useful Packages](https://github.com/Gaming-Linux-FR/Architect/wiki/05:-Useful-Packages) | Overview of the default packages proposed. |
+| [🖨️ 06: Printers](https://github.com/Gaming-Linux-FR/Architect/wiki/06:-Printers) | Printer support and driver management. |
+| [🎮 07: GPU](https://github.com/Gaming-Linux-FR/Architect/wiki/07:-GPU) | GPU drivers detection, install logic, and quirks. |
+| [🔊 08: Sound](https://github.com/Gaming-Linux-FR/Architect/wiki/08:-Sound) | PipeWire setup and audio backend configuration. |
+| [🖥️ 09: DE](https://github.com/Gaming-Linux-FR/Architect/wiki/09:-DE) | Desktop environments and login managers. |
+| [🛡️ 10: Firewall](https://github.com/Gaming-Linux-FR/Architect/wiki/10:-Firewall) | Firewalld setup and automatic rules injection. |
+| [📦 11: Grub BTRFS](https://github.com/Gaming-Linux-FR/Architect/wiki/11:-Grub-BTRFS) | Timeshift snapshots + GRUB Btrfs integration. |
+| [🧱 12: Softwares](https://github.com/Gaming-Linux-FR/Architect/wiki/12:-Softwares) | Optional user software (browser, gaming, office). |
 
 ---
 
-> 🧠 Use this table as your roadmap. Each section is self-contained, and the script lets you skip or apply features modularly.  
-> You’re always in control of what gets installed, configured, or skipped.
+> ℹ️ You don’t need to run the commands manually. This wiki is here to show you **what the script does**, so you understand and trust each action it performs on your system.
+
+---
