@@ -162,13 +162,22 @@ Aliases are added to the appropriate config file depending on shell.
 Architect offers optional Bluetooth support:
 
 ```bash
-sudo pacman -S --needed bluez bluez-utils bluez-plugins
+sudo pacman -S --needed \
+    bluez \
+    bluez-utils \
+    bluez-plugins \
+    bluez-hid2hci \
+    bluez-libs
+
 sudo systemctl enable --now bluetooth.service
 ```
 
-- **bluez**: Core Bluetooth stack
-- **bluez-utils**: CLI tools like `bluetoothctl`
-- **bluez-plugins**: Additional features
+**Package breakdown**  
+- **bluez**: Core Bluetooth stack  
+- **bluez-utils**: CLI tools (including `bluetoothctl`)  
+- **bluez-plugins**: Additional Bluetooth plugins  
+- **bluez-hid2hci**: Tools to switch HID devices into HCI (Host Controller Interface) mode  
+- **bluez-libs**: Common libraries needed by BlueZ and its associated applications
 
 ---
 
