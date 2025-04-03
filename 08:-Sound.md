@@ -22,7 +22,7 @@ Install all necessary components for a full-featured audio experience:
 sudo pacman -S --needed \
   pipewire \
   wireplumber \
-  lib32-pipewire \
+  rtkit \
   pipewire-alsa \
   pipewire-pulse \
   jack2 \
@@ -39,7 +39,7 @@ sudo pacman -S --needed \
 
 - **`pipewire`**: Core PipeWire service (audio/video engine).
 - **`wireplumber`**: Official session & policy manager for PipeWire.
-- **`lib32-pipewire`**: 32-bit compatibility for multilib support (gaming, Wine, etc.).
+- **`rtkit`**: Realtime Policy and Watchdog Daemon.
 - **`pipewire-alsa`**: Routes ALSA applications through PipeWire.
 - **`pipewire-pulse`**: Provides PulseAudio compatibility through PipeWire.
 - **`jack2`**: Real-time audio server for professional audio workflows.
