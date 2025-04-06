@@ -94,7 +94,7 @@ Architect pre-defines helpful aliases for system maintenance and recovery:
 
 ```bash
 alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg/* && sudo pacman-key --init && sudo pacman-key --populate && sudo pacman -Sy --noconfirm archlinux-keyring && sudo pacman --noconfirm -Su'
-alias update-arch='${AUR}'
+alias update-arch='${AUR}' # yay or paru
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
 alias reinstall-all-pkg='sudo pacman -S  $(pacman -Qnq)'
 ```
