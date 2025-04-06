@@ -82,10 +82,14 @@ sudo sh -c 'echo "SkipReview" >> /etc/paru.conf'
 
 - `BottomUp`: Print search results from bottom to top. AUR results will be printed first.
 - `SudoLoop`: Keeps sudo active.
-- `CombinedUpgrade`: Merges repo + AUR upgrades.
-- `UpgradeMenu`: Enables interactive selection.
-- `NewsOnUpgrade`: Displays Arch News during upgrade.
-- `SkipReview`: Skips PKGBUILD diff review.
+- `CombinedUpgrade`: During sysupgrade, paru will first perform a refresh, then show
+its combined menu of repo and AUR packages that will be upgraded. Then after
+reviewing the PKGBUILDs, the repo and AUR upgrade will start with no need
+for manual intervention.
+- `UpgradeMenu`: Show a detailed list of updates in a similar format to pacman's VerbosePkgLists
+option.
+- `NewsOnUpgrade`: Print new news during sysupgrade.
+- `SkipReview`: Skip the review process.
 
 ---
 
