@@ -80,7 +80,7 @@ sudo sed -i 's/#NewsOnUpgrade/NewsOnUpgrade/' /etc/paru.conf
 sudo sh -c 'echo "SkipReview" >> /etc/paru.conf'
 ```
 
-- `BottomUp`: Prioritizes dependencies first.
+- `BottomUp`: Print search results from bottom to top. AUR results will be printed first.
 - `SudoLoop`: Keeps sudo active.
 - `CombinedUpgrade`: Merges repo + AUR upgrades.
 - `UpgradeMenu`: Enables interactive selection.
