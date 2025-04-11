@@ -102,8 +102,8 @@ sudo chmod +x /usr/bin/update-mirrors
 ### 📡 Use `rate-mirrors` to Optimize Pacman Speed
 
 ```sh
-# Install rate-mirrors (if not already)
-sudo pacman -S rate-mirrors --noconfirm
+# Install rate-mirrors (use yay or paru)
+sudo yay -S rate-mirrors --noconfirm
 
 # Run the optimization script
 update-mirrors
