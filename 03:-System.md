@@ -90,13 +90,40 @@ sudo sysctl --system
 ## 🖥️ Shell Configuration
 
 ### 🔁 Add Useful Aliases
-Architect pre-defines helpful aliases for system maintenance and recovery:
+Architect pre-defines helpful script for system maintenance and recovery:
 
 ```bash
-alias fix-key='sudo rm /var/lib/pacman/sync/* && sudo rm -rf /etc/pacman.d/gnupg/* && sudo pacman-key --init && sudo pacman-key --populate && sudo pacman -Sy --noconfirm archlinux-keyring && sudo pacman --noconfirm -Su'
-alias update-arch='${AUR}' # yay or paru
-alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
-alias install-all-pkg='sudo pacman -S (pacman -Qnq) --overwrite '*''
+sudo tee /usr/bin/fix-key << 'EOF'
+#!/bin/bash
+sudo rm /var/lib/pacman/sync/*
+sudo rm -rf /etc/pacman.d/gnupg/*
+sudo pacman-key --init
+sudo pacman-key --populate
+sudo pacman -Sy --noconfirm archlinux-keyring
+sudo pacman --noconfirm -Su
+EOF
+
+sudo tee /usr/bin/update-arch << 'EOF'
+#!/bin/bash
+yay -Syu --noconfirm
+EOF
+
+sudo tee /usr/bin/update-grub << 'EOF'
+#!/bin/bash
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+EOF
+
+sudo tee /usr/bin/install-all-pkg << 'EOF'
+#!/bin/bash
+sudo pacman -S $(pacman -Qnq) --overwrite='*'
+EOF
+
+sudo tee /usr/bin/clean-arch << 'EOF'
+#!/bin/bash
+yay -Sc --noconfirm && yay -Yc --noconfirm
+EOF
+
+sudo chmod +x /usr/bin/{fix-key,update-arch,update-grub,install-all-pkg,clean-arch}
 ```
 
 - **fix-key**: Repairs broken keyrings and updates packages.
