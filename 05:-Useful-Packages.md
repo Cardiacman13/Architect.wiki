@@ -37,7 +37,6 @@ Useful command-line and desktop utilities for performance, system info, and desk
 sudo pacman -S \
     fwupd \
     xdg-utils \
-    downgrade \
     rebuild-detector \
     xdg-desktop-portal \
     xdg-desktop-portal-gtk \
@@ -54,6 +53,9 @@ sudo pacman -S \
     man-db \
     man-pages
 ```
+```sh
+yay -S downgrade joystickwake # or paru
+```
 
 - `fwupd`: Firmware updates from LVFS (used in GNOME Settings).
 - `xdg-utils`, `xdg-desktop-portal`: Required for desktop environment integration.
@@ -63,6 +65,7 @@ sudo pacman -S \
 - `btop`, `duf`: Modern system and disk usage monitors.
 - `bash-completion`: Autocompletion for the terminal.
 - `man-db`, `man-pages`: Manual pages for commands and packages.
+- `joystickwake` : Suppressing screen blankers while joystick activity is detected.
 
 ---
 
