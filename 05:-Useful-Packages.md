@@ -35,19 +35,10 @@ Useful command-line and desktop utilities for performance, system info, and desk
 
 ```sh
 sudo pacman -S \
-    fwupd \
     xdg-utils \
     rebuild-detector \
-    xdg-desktop-portal \
-    xdg-desktop-portal-gtk \
     fastfetch \
     power-profiles-daemon \
-    hunspell \
-    hunspell-fr \
-    btop \
-    duf \
-    p7zip \
-    unrar \
     bash-completion \
     ffmpegthumbs \
     man-db \
@@ -57,12 +48,9 @@ sudo pacman -S \
 yay -S downgrade joystickwake # or paru
 ```
 
-- `fwupd`: Firmware updates from LVFS (used in GNOME Settings).
-- `xdg-utils`, `xdg-desktop-portal`: Required for desktop environment integration.
 - `downgrade`: Rollback any package version easily.
 - `fastfetch`: Terminal system info tool.
 - `power-profiles-daemon`: Manage Balanced / Performance / Power Saver modes.
-- `btop`, `duf`: Modern system and disk usage monitors.
 - `bash-completion`: Autocompletion for the terminal.
 - `man-db`, `man-pages`: Manual pages for commands and packages.
 - `joystickwake` : Suppressing screen blankers while joystick activity is detected.
@@ -124,7 +112,3 @@ sudo pacman -S \
 - `btrfs-assistant`: GUI tool to manage snapshots, balance, and health.
 - `btrfs-du`: Visual tool to display per-subvolume size.
 - `btrfsmaintenance`: Automates defragmentation, scrub, and balance tasks.
-
----
-
-This package setup ensures a complete, efficient, and modern Arch Linux desktop.
