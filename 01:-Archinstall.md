@@ -6,9 +6,7 @@
 
 ### 🎥 Recommended Video Tutorial
 
-<img src="https://github.com/Cardiacman13/tuto-archlinux-fr/blob/main/assets/images/LOGO-A1RM4X-2K.png" width="30" height="30">
-
-**[[Install Arch like a boss with A1RM4X — Full video guide](https://youtu.be/56u5tddLxCI?si=0DKyfDp7hQGTfLny)](https://youtu.be/56u5tddLxCI?si=0DKyfDp7hQGTfLny)**  
+**[Install Arch like a boss with A1RM4X — Full video guide](https://youtu.be/56u5tddLxCI?si=0DKyfDp7hQGTfLny)**
 > A beginner-friendly video that walks you through using `archinstall` efficiently.
 
 ---
