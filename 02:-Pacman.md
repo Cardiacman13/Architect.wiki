@@ -14,7 +14,7 @@ sudo sed -i 's/^#Color$/Color/' /etc/pacman.conf
 sudo sed -i 's/^#VerbosePkgLists$/VerbosePkgLists/' /etc/pacman.conf
 
 # Enable parallel downloads and ILoveCandy easter egg
-sudo sed -i 's/^#\(ParallelDownloads.*\)/\1\nILoveCandy/' /etc/pacman.conf
+exec_log "sudo sed -i '/^#ParallelDownloads/s/^#//; /ParallelDownloads/a\ILoveCandy' '/etc/pacman.conf'" "$(eval_gettext "Enabling parallel downloads and ILoveCandy in pacman")"
 
 # Enable the multilib repository for 32-bit library support
 sudo sed -i '/^#\[multilib\]/,/^#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf
