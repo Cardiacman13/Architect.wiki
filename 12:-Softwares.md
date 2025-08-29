@@ -74,17 +74,9 @@ disable_splitlock=1
 </code></pre>
 <hr>
 <h4>🕹️ Steam Firewall Rules (if <code inline="">firewalld</code> is installed)</h4>
-<pre><code class="language-sh">sudo firewall-cmd --permanent --add-port=80/tcp
-sudo firewall-cmd --permanent --add-port=443/tcp
-sudo firewall-cmd --permanent --add-port=27015-27050/udp
-sudo firewall-cmd --permanent --add-port=27015-27050/tcp
-sudo firewall-cmd --permanent --add-port=27000-27100/udp
-sudo firewall-cmd --permanent --add-port=27031-27036/udp
+<pre><code class="language-sh">sudo firewall-cmd --permanent --add-port=27031-27036/udp
 sudo firewall-cmd --permanent --add-port=27036/tcp
-sudo firewall-cmd --permanent --add-port=4380/udp
-sudo firewall-cmd --permanent --add-port=3478/udp
-sudo firewall-cmd --permanent --add-port=4379/udp
-sudo firewall-cmd --permanent --add-port=27014-27030/udp
+sudo firewall-cmd --permanent --add-port=27037/tcp
 sudo firewall-cmd --reload
 </code></pre>
 <hr>
