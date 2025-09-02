@@ -1,3 +1,4 @@
+
 ## 🎮 GPU Drivers & Virtualization Setup
 
 This section provides complete driver installation and configuration steps for NVIDIA, Intel, AMD, and virtual machine environments (QEMU, VirtualBox).
@@ -6,7 +7,7 @@ This section provides complete driver installation and configuration steps for N
 
 ## 🖥️ NVIDIA Drivers
 
-### 1. Clean NVIDIA Drivers
+### 1. Clean Old NVIDIA Drivers
 
 ```sh
 sudo pacman -Rns \
@@ -58,7 +59,7 @@ sudo pacman -S \
 
 ---
 
-### 3. Enable NVIDIA Power Services
+### 3. Enable NVIDIA Services
 
 ```sh
 sudo systemctl enable nvidia-suspend.service nvidia-hibernate.service nvidia-resume.service
@@ -66,95 +67,45 @@ sudo systemctl enable nvidia-suspend.service nvidia-hibernate.service nvidia-res
 
 ---
 
-### 4. Configure NVIDIA Kernel Options
+### 4. Enable NVIDIA Power Management (Optional)
 
-Create `/etc/modprobe.d/nvidia.conf`:
-
-```conf
-options nvidia NVreg_UsePageAttributeTable=1 \
-    NVreg_InitializeSystemMemoryAllocations=0 \
-    NVreg_DynamicPowerManagement=0x02
-```
-
-
- NVreg_UsePageAttributeTable=1 (Default 0) - Activating the better memory
- management method (PAT). The PAT method creates a partition type table at a
- specific address mapped inside the register and utilizes the memory
- architecture and instruction set more efficiently and faster. If your system
- can support this feature, it should improve CPU performance.
-
- NVreg_InitializeSystemMemoryAllocations=0 (Default 1) - Disables clearing
- system memory allocation before using it for the GPU. Potentially improves
- performance, but at the cost of increased security risks. Write "options
- nvidia NVreg_InitializeSystemMemoryAllocations=1" in
- /etc/modprobe.d/nvidia.conf, if you want to return the default value. Note:
- It is possible to use more memory (?)
-
- NVreg_DynamicPowerManagement=0x02 - Enables the use of dynamic power
- management for Turing generation mobile cards, allowing the dGPU to be
- powered down during idle time.
-
----
-
-### 5. Early Module Loading
+If you're using a laptop and your GPU is supported, you can enable NVIDIA power management (`nvidia-powerd`) for improved power efficiency.
 
 ```sh
-sudo sed -i '/^MODULES=(/ s/)/ nvidia nvidia_modeset nvidia_uvm nvidia_drm)/' /etc/mkinitcpio.conf
-sudo mkinitcpio -P
+# Check if your system is a laptop (chassis type 8-11) and if the GPU is not Turing-based
+device_type="$(cat /sys/devices/virtual/dmi/id/chassis_type)"
+if ((device_type >= 8 && device_type <= 11)); then
+    if ! lspci -d "10de:*:030x" -vm | grep -q 'Device:\s*TU'; then
+        sudo systemctl enable nvidia-powerd.service
+    fi
+fi
 ```
+
+This step is **only enabled for laptops** with supported GPUs and **excludes Turing GPUs** (e.g., RTX 20 series).
 
 ---
 
-### 6. Auto-Rebuild Initramfs on Driver Update
+### 5. Configure NVIDIA Kernel Options (Removed)
 
-Create `/etc/pacman.d/hooks/nvidia.hook`:
-
-```ini
-[Trigger]
-Operation=Install
-Operation=Upgrade
-Operation=Remove
-Type=File
-Target=usr/lib/modprobe.d/nvidia.conf
-Target=usr/lib/modules/*/extramodules/nvidia.ko.*
-Target=usr/lib/modules/*/nvidia.ko.*
-
-[Action]
-Description=Update Nvidia module in initcpio (for DRM KMS)
-When=PostTransaction
-NeedsTargets
-Exec=/bin/sh -c \"if command -v mkinitcpio >/dev/null 2>&1; then \
-  mkinitcpio -P; \
-elif command -v /usr/lib/booster/regenerate_images >/dev/null 2>&1; then \
-  /usr/lib/booster/regenerate_images; \
-elif command -v dracut-rebuild >/dev/null 2>&1; then \
-  dracut-rebuild; \
-else \
-  printf '\\033[31m The initramfs generator was not found, please update initramfs manually\\033[0m\\n'; \
-fi\"
-```
+**This step is no longer necessary.** The script no longer requires manual editing of `/etc/modprobe.d/nvidia.conf`.
 
 ---
 
-### 7. Enable NVIDIA Power Management
+### 6. Early Module Loading (Removed)
 
-Create `/etc/udev/rules.d/80-nvidia-pm.rules`:
+**This step has been removed.** The script no longer modifies `mkinitcpio.conf` or regenerates the initramfs manually.
 
-```udev
-ACTION=="add|bind", SUBSYSTEM=="pci", DRIVERS=="nvidia", \
-ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", \
-TEST=="power/control", ATTR{power/control}="auto"
+---
 
-ACTION=="remove|unbind", SUBSYSTEM=="pci", DRIVERS=="nvidia", \
-ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", \
-TEST=="power/control", ATTR{power/control}="on"
-```
+### 7. Auto-Rebuild Initramfs on Driver Update (Removed)
+
+**This step is no longer needed.** The script doesn't rely on custom pacman hooks anymore.
 
 ---
 
 ## 💻 Intel Hybrid GPU Support
 
-Install Intel GPU drivers for laptops with NVIDIA+Intel hybrid setups:
+For laptops with both NVIDIA and Intel GPUs, install the required Intel drivers:
 
 ```sh
 sudo pacman -S \
@@ -166,6 +117,8 @@ sudo pacman -S \
 ---
 
 ## 🔵 Intel GPU Drivers (Desktop or Hybrid)
+
+For Intel desktop or hybrid setups:
 
 ```sh
 sudo pacman -S \
@@ -188,6 +141,8 @@ sudo pacman -S \
 ---
 
 ## 🔴 AMD GPU Drivers
+
+For AMD GPU setups:
 
 ```sh
 sudo pacman -S \
@@ -255,6 +210,6 @@ fi
 sudo pacman -Rns virt-what
 ```
 
---- 
+---
 
 ✅ Your GPU and virtualization drivers are now installed and fully configured.
