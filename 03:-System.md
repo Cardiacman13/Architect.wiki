@@ -256,3 +256,31 @@ sudo sed -i 's|ExecStart=/usr/bin/grub-btrfsd --syslog /.snapshots|ExecStart=/us
 ```
 
 This ensures snapshots are detected and shown in the GRUB menu at boot.
+
+## 🚀 Performance Schedulers (sched-ext)
+
+### ⚡ LAVD Scheduler (Low Latency)
+
+Architect allows you to set up the **LAVD** scheduler via the `scx` framework. It is designed for gaming and highly responsive desktop tasks by leveraging BPF-based scheduling.
+
+```bash
+# 1. Install required packages
+sudo pacman -S scx-scheds scx-tools
+
+# 2. Enable the loader service
+sudo systemctl enable --now scx_loader.service
+
+# 3. Create a systemd override to auto-load LAVD on startup
+sudo mkdir -p /etc/systemd/system/scx_loader.service.d
+sudo tee /etc/systemd/system/scx_loader.service.d/override.conf > /dev/null << 'EOF'
+[Service]
+ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_lavd uint32:1
+EOF
+
+# 4. Apply changes
+sudo systemctl daemon-reload
+sudo systemctl restart scx_loader
+
+```
+
+* **Purpose**: Drastically reduces micro-stuttering and improves frame-time consistency in games.
