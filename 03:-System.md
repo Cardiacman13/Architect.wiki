@@ -257,11 +257,15 @@ sudo sed -i 's|ExecStart=/usr/bin/grub-btrfsd --syslog /.snapshots|ExecStart=/us
 
 This ensures snapshots are detected and shown in the GRUB menu at boot.
 
+Voici la mise à jour de la section de ton wiki. J'ai intégré la logique de détection hybride (Intel P+E cores) et le choix dynamique entre `scx_lavd` et `scx_flash` pour refléter les modifications de ton script.
+
+---
+
 ## 🚀 Performance Schedulers (sched-ext)
 
-### ⚡ LAVD Scheduler (Low Latency)
+### ⚡ Low-Latency Scheduling
 
-Architect allows you to set up the **LAVD** scheduler via the `scx` framework. It is designed for gaming and highly responsive desktop tasks by leveraging BPF-based scheduling.
+Architect allows you to optimize task scheduling using the **sched-ext** framework. Depending on your hardware, the script configures the most efficient BPF scheduler to reduce micro-stuttering and improve frame-time consistency.
 
 ```bash
 # 1. Install required packages
@@ -270,11 +274,16 @@ sudo pacman -S scx-scheds scx-tools
 # 2. Enable the loader service
 sudo systemctl enable --now scx_loader.service
 
-# 3. Create a systemd override to auto-load LAVD on startup
+# 3. Create a systemd override to auto-load the scheduler
+# The script dynamically selects between scx_lavd and scx_flash
 sudo mkdir -p /etc/systemd/system/scx_loader.service.d
 sudo tee /etc/systemd/system/scx_loader.service.d/override.conf > /dev/null << 'EOF'
 [Service]
-ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_lavd uint32:1
+# For standard CPUs: string:scx_lavd uint32:0
+ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_lavd uint32:0
+EOF
+# For Intel Hybrid (P+E cores): string:scx_flash uint32:3
+ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_flash uint32:3
 EOF
 
 # 4. Apply changes
@@ -283,4 +292,9 @@ sudo systemctl restart scx_loader
 
 ```
 
-* **Purpose**: Drastically reduces micro-stuttering and improves frame-time consistency in games.
+### 🛠️ Intelligent Selection
+
+Architect adapts to your processor architecture:
+
+* **Standard Architecture**: Uses `scx_lavd`. This scheduler is highly optimized for gaming and general desktop responsiveness by minimizing task latency.
+* **Intel Hybrid Architecture (12th Gen+)**: Uses `scx_flash` (mode 3). This specific configuration is designed to properly handle the performance difference between **P-cores** and **E-cores**, ensuring games run on the fastest available cores.
