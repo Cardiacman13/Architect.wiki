@@ -275,15 +275,16 @@ sudo pacman -S scx-scheds scx-tools
 sudo systemctl enable --now scx_loader.service
 
 # 3. Create a systemd override to auto-load the scheduler
-# The script dynamically selects between scx_cosmo auto and scx_cosmo with opti for hybrid cpu
+# The script dynamically selects between scx_bpfland auto and scx_bpfland with opti for hybrid cpu `-m -performance`
+# `-m performance` doesn't necessarily mean faster, it means better performance consistency with hybrid cores, the scheduler aggressively prioritizes the fast cores, so with moderate load tasks are less likely bouncing across slow and fast cores and they end up using only the fast cores. 
 sudo mkdir -p /etc/systemd/system/scx_loader.service.d
 sudo tee /etc/systemd/system/scx_loader.service.d/override.conf > /dev/null << 'EOF'
 [Service]
-# For standard CPUs: string:scx_cosmo uint32:0
-ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_cosmo uint32:0
+# For standard CPUs: string:scx_bpfland uint32:0
+ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_bpfland uint32:0
 EOF
-# For Intel Hybrid (P+E cores): string:scx_cosmo uint32:3
-ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_cosmo uint32:3
+# For Intel Hybrid (P+E cores): string:scx_bpfland uint32:3
+ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_bpfland uint32:3
 EOF
 
 # 4. Apply changes
