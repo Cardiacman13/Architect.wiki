@@ -257,8 +257,6 @@ sudo sed -i 's|ExecStart=/usr/bin/grub-btrfsd --syslog /.snapshots|ExecStart=/us
 
 This ensures snapshots are detected and shown in the GRUB menu at boot.
 
-Voici la mise à jour de la section de ton wiki. J'ai intégré la logique de détection hybride (Intel P+E cores) et le choix dynamique entre `scx_lavd` et `scx_flash` pour refléter les modifications de ton script.
-
 ---
 
 ## 🚀 Performance Schedulers (sched-ext)
@@ -292,3 +290,99 @@ sudo systemctl daemon-reload
 sudo systemctl restart scx_loader
 
 ```
+
+---
+
+## 🧠 ZRAM – Compressed RAM Swap
+
+Architect provides an **optimized ZRAM configuration** to improve system responsiveness, reduce memory pressure, and completely avoid disk-based swap, especially on desktop and gaming systems.
+
+### ✨ Why ZRAM?
+
+* Uses **compressed RAM** as swap (much faster than SSD swap)
+* Reduces the risk of **Out Of Memory (OOM)** situations
+* Improves **system responsiveness** under load (gaming, compilation, multitasking)
+* Particularly effective on systems with **large amounts of RAM**
+
+---
+
+### 📦 Installation
+
+Architect automatically installs the required package:
+
+```bash
+zram-generator
+```
+
+---
+
+### ⚙️ `zram-generator` Configuration
+
+The script generates the following configuration:
+
+```ini
+[zram0]
+compression-algorithm = zstd
+zram-size = ram
+swap-priority = 100
+fs-type = swap
+```
+
+#### Technical details
+
+* **Compression**: `zstd` (excellent performance / compression ratio)
+* **Size**: `ram` → 100% of total system RAM
+* **Swap priority**: `100` (preferred over any disk-based swap)
+* **Type**: native swap device
+
+👉 This ensures ZRAM is always used **before any physical swap**.
+
+---
+
+### 🔧 Memory tuning & compatibility
+
+Architect applies a **udev rule** to tune memory behavior **when ZRAM is initialized**:
+
+```udev
+ACTION=="change", KERNEL=="zram0", ATTR{initstate}=="1", SYSCTL{vm.swappiness}="150", \
+    RUN+="/bin/sh -c 'echo N > /sys/module/zswap/parameters/enabled'"
+```
+
+#### Effects
+
+* **`vm.swappiness = 150`**
+
+  * Strongly prioritizes ZRAM usage
+  * Reduces pressure on physical RAM
+* **Zswap disabled**
+
+  * Prevents conflicts (ZRAM and Zswap should not be used together)
+  * More predictable and stable behavior
+
+> ℹ️ The global `vm.swappiness` value defined via `sysctl` may be lower (e.g. 100),
+> but this rule guarantees **maximum priority specifically for ZRAM**.
+
+---
+
+### 🔄 Activation
+
+Changes are applied automatically:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl start /dev/zram0
+```
+
+ZRAM becomes active immediately, without requiring a reboot.
+
+---
+
+### ✅ Summary
+
+* Zstd-compressed ZRAM swap
+* Size = **100% of RAM**
+* **High-priority** swap
+* Zswap **disabled**
+* Optimized for **desktop / gaming / workstation** workloads
+
+---
