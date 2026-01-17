@@ -297,7 +297,7 @@ sudo systemctl restart scx_loader
 
 Architect provides an **optimized ZRAM configuration** to improve system responsiveness, reduce memory pressure, and completely avoid disk-based swap, especially on desktop and gaming systems.
 
-### ✨ Why ZRAM?
+✨ Why ZRAM?
 
 * Uses **compressed RAM** as swap (much faster than SSD swap)
 * Reduces the risk of **Out Of Memory (OOM)** situations
@@ -306,7 +306,7 @@ Architect provides an **optimized ZRAM configuration** to improve system respons
 
 ---
 
-### 📦 Installation
+📦 Installation
 
 Architect automatically installs the required package:
 
@@ -316,7 +316,7 @@ zram-generator
 
 ---
 
-### ⚙️ `zram-generator` Configuration
+⚙️ `zram-generator` Configuration
 
 The script generates the following configuration:
 
@@ -328,7 +328,7 @@ swap-priority = 100
 fs-type = swap
 ```
 
-#### Technical details
+Technical details
 
 * **Compression**: `zstd` (excellent performance / compression ratio)
 * **Size**: `ram` → 100% of total system RAM
@@ -339,7 +339,7 @@ fs-type = swap
 
 ---
 
-### 🔧 Memory tuning & compatibility
+🔧 Memory tuning & compatibility
 
 Architect applies a **udev rule** to tune memory behavior **when ZRAM is initialized**:
 
@@ -348,7 +348,7 @@ ACTION=="change", KERNEL=="zram0", ATTR{initstate}=="1", SYSCTL{vm.swappiness}="
     RUN+="/bin/sh -c 'echo N > /sys/module/zswap/parameters/enabled'"
 ```
 
-#### Effects
+Effects
 
 * **`vm.swappiness = 150`**
 
@@ -364,7 +364,7 @@ ACTION=="change", KERNEL=="zram0", ATTR{initstate}=="1", SYSCTL{vm.swappiness}="
 
 ---
 
-### 🔄 Activation
+🔄 Activation
 
 Changes are applied automatically:
 
@@ -374,15 +374,5 @@ sudo systemctl start /dev/zram0
 ```
 
 ZRAM becomes active immediately, without requiring a reboot.
-
----
-
-### ✅ Summary
-
-* Zstd-compressed ZRAM swap
-* Size = **100% of RAM**
-* **High-priority** swap
-* Zswap **disabled**
-* Optimized for **desktop / gaming / workstation** workloads
 
 ---
