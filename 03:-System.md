@@ -261,7 +261,7 @@ This ensures snapshots are detected and shown in the GRUB menu at boot.
 
 ## 🚀 Performance Schedulers (sched-ext)
 
-### ⚡ Low-Latency Scheduling
+⚡ Low-Latency Scheduling
 
 Architect allows you to optimize task scheduling using the **sched-ext** framework. Depending on your hardware, the script configures the most efficient BPF scheduler to reduce micro-stuttering and improve frame-time consistency.
 
