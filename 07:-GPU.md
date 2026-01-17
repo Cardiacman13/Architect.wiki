@@ -85,21 +85,59 @@ This step is **only enabled for laptops** with supported GPUs and **excludes Tur
 
 ---
 
-### 5. Configure NVIDIA Kernel Options (Removed)
+### 5. Advanced Kernel Optimizations
 
-**This step is no longer necessary.** The script no longer requires manual editing of `/etc/modprobe.d/nvidia.conf`.
+To improve CPU performance and reduce display latency, the script applies advanced parameters to the NVIDIA kernel module.
 
----
+```bash
+# Create optimization config file
+echo "options nvidia NVreg_UsePageAttributeTable=1 NVreg_InitializeSystemMemoryAllocations=0 NVreg_RegistryDwords=RmEnableAggressiveVblank=1 NVreg_PreserveVideoMemoryAllocations=1" | sudo tee /etc/modprobe.d/nvidia-optimizations.conf
 
-### 6. Early Module Loading (Removed)
+```
 
-**This step has been removed.** The script no longer modifies `mkinitcpio.conf` or regenerates the initramfs manually.
+* **PAT:** Improved memory management for better CPU performance.
+* **Vblank Aggressive:** Reduced display latency.
+* **Memory Allocations:** Faster GPU memory handling and improved suspend/resume stability.
 
----
+### 6. Early Module Loading (DRM & Wayland Support)
 
-### 7. Auto-Rebuild Initramfs on Driver Update (Removed)
+To ensure proper resolution at boot and fix potential Wayland issues, NVIDIA modules are loaded early in the initramfs.
 
-**This step is no longer needed.** The script doesn't rely on custom pacman hooks anymore.
+```bash
+# Add modules to /etc/mkinitcpio.conf
+# Target: MODULES=(... nvidia nvidia_modeset nvidia_uvm nvidia_drm ...)
+sudo sed -i 's/^MODULES=(/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm /' /etc/mkinitcpio.conf
+
+# Regenerate initramfs
+sudo mkinitcpio -P
+
+```
+
+### 7. Pacman Hook for Automatic Initramfs Rebuild
+
+To ensure your boot image is always in sync, this hook triggers a rebuild whenever NVIDIA drivers are updated.
+
+```bash
+# Create the NVIDIA hook
+sudo mkdir -p /etc/pacman.d/hooks
+sudo tee /etc/pacman.d/hooks/nvidia.hook <<EOF
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = nvidia-open-dkms
+Target = nvidia-utils
+
+[Action]
+Description = Update NVIDIA module in initcpio
+Depends = mkinitcpio
+When = PostTransaction
+NeedsTargets
+Exec = /usr/bin/mkinitcpio -P
+EOF
+
+```
 
 ---
 
