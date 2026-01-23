@@ -20,7 +20,7 @@ sudo pacman -S --needed "${kernel_headers[@]}"
 Architect applies a range of kernel tweaks to improve system responsiveness and memory management for desktop usage. From [cachyos-settings](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/lib/sysctl.d/99-cachyos-settings.conf)
 
 ```bash
-sudo tee /etc/sysctl.d/99-architect-kernel.conf > /dev/null << 'EOF'
+sudo tee /etc/sysctl.d/70-architect-kernel.conf > /dev/null << 'EOF'
 # Kernel performance and memory tuning for desktop systems
 
 # The sysctl swappiness parameter determines the kernel's preference for pushing anonymous pages or page cache to disk in memory-starved situations.
