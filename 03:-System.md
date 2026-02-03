@@ -259,40 +259,6 @@ This ensures snapshots are detected and shown in the GRUB menu at boot.
 
 ---
 
-## 🚀 Performance Schedulers (sched-ext)
-
-⚡ Low-Latency Scheduling
-
-Architect allows you to optimize task scheduling using the **sched-ext** framework. Depending on your hardware, the script configures the most efficient BPF scheduler to reduce micro-stuttering and improve frame-time consistency.
-
-```bash
-# 1. Install required packages
-sudo pacman -S scx-scheds scx-tools
-
-# 2. Enable the loader service
-sudo systemctl enable --now scx_loader.service
-
-# 3. Create a systemd override to auto-load the scheduler
-# The script dynamically selects between scx_bpfland auto and scx_bpfland with opti for hybrid cpu `-m -performance`
-# `-m performance` doesn't necessarily mean faster, it means better performance consistency with hybrid cores, the scheduler aggressively prioritizes the fast cores, so with moderate load tasks are less likely bouncing across slow and fast cores and they end up using only the fast cores. 
-sudo mkdir -p /etc/systemd/system/scx_loader.service.d
-sudo tee /etc/systemd/system/scx_loader.service.d/override.conf > /dev/null << 'EOF'
-[Service]
-# For standard CPUs: string:scx_bpfland uint32:0
-ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_bpfland uint32:0
-EOF
-# For Intel Hybrid (P+E cores): string:scx_bpfland uint32:3
-ExecStartPost=/usr/bin/dbus-send --system --print-reply --dest=org.scx.Loader /org/scx/Loader org.scx.Loader.StartScheduler string:scx_bpfland uint32:3
-EOF
-
-# 4. Apply changes
-sudo systemctl daemon-reload
-sudo systemctl restart scx_loader
-
-```
-
----
-
 ## 🧠 ZRAM – Compressed RAM Swap
 
 Architect provides an **optimized ZRAM configuration** to improve system responsiveness, reduce memory pressure, and completely avoid disk-based swap, especially on desktop and gaming systems.
