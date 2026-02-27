@@ -26,7 +26,7 @@ sudo pacman -S \
     gst-plugins-ugly \
     gst-plugin-pipewire \
     gst-libav \
-    gstreamer-vaapi
+    gst-plugin-va
 ```
 
 * **GStreamer & plugins**: Core multimedia framework used by most Linux players and browsers.
